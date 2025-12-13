@@ -1,5 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "./gradlew orchidBuild",
+  "buildCommand": "chmod +x gradlew && ./gradlew orchidBuild",
   "outputDirectory": "build/orchid/www"
 }
