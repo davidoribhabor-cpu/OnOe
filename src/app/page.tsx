@@ -135,30 +135,33 @@ const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
               </div>
               <div className="bg-card p-8 rounded-xl shadow-lg border">
                 <form className="space-y-6" onSubmit={sendEmail}>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <div className="grid sm:grid-cols-2 gap-4">
+                 <div className="grid sm:grid-cols-2 gap-4">
   <div className="space-y-2">
     <label htmlFor="first-name" className="text-sm font-medium">First name</label>
-    <Input id="first-name" placeholder="John" required />
+    <Input id="first-name" name="first_name" placeholder="John" required />
   </div>
+
   <div className="space-y-2">
     <label htmlFor="last-name" className="text-sm font-medium">Last name</label>
-    <Input id="last-name" placeholder="Doe" required />
+    <Input id="last-name" name="last_name" placeholder="Doe" required />
   </div>
 </div>
+
 <div className="space-y-2">
   <label htmlFor="email" className="text-sm font-medium">Email</label>
-  <Input id="email" placeholder="john@example.com" type="email" required />
+  <Input id="email" name="email" placeholder="john@example.com" type="email" required />
 </div>
+
 <div className="space-y-2">
   <label htmlFor="address" className="text-sm font-medium">Property Address</label>
-  <Input id="address" placeholder="123 Solar St SW, Calgary" required />
+  <Input id="address" name="address" placeholder="123 Solar St SW, Calgary" required />
 </div>
+
 <div className="space-y-2">
   <label htmlFor="message" className="text-sm font-medium">Message (Optional)</label>
-  <Textarea id="message" placeholder="Tell us about your energy goals..." />
+  <Textarea id="message" name="message" placeholder="Tell us about your energy goals..." />
 </div>
+
                   <Button type="submit" size="lg" className="w-full">Request Free Quote</Button>
                 </form>
               </div>
