@@ -10,6 +10,7 @@ import { DashboardNav } from "@/components/dashboard-nav";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import emailjs from "@emailjs/browser";
 
 export default function Home() {
   const structuredData = {
@@ -71,6 +72,23 @@ export default function Home() {
       }
     ]
   };
+const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  emailjs.sendForm(
+    "service_c3fpkih",
+    "f3txu4z",
+    e.currentTarget,
+    "KOMhVH9qtsn2ZPvj3"
+  )
+  .then(() => {
+    alert("Quote request sent successfully!");
+    e.currentTarget.reset();
+  })
+  .catch(() => {
+    alert("Failed to send request. Please try again.");
+  });
+};
 
   return (
     <div className="min-h-screen bg-background font-sans">
@@ -115,31 +133,32 @@ export default function Home() {
                    </ul>
                 </div>
               </div>
-              
               <div className="bg-card p-8 rounded-xl shadow-lg border">
-                <form className="space-y-6" action="mailto:ono.elect@gmail.com" method="post" encType="text/plain">
+                <form className="space-y-6" onSubmit={sendEmail}>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label htmlFor="first-name" className="text-sm font-medium">First name</label>
-                      <Input id="first-name" placeholder="John" required />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="last-name" className="text-sm font-medium">Last name</label>
-                      <Input id="last-name" placeholder="Doe" required />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium">Email</label>
-                    <Input id="email" placeholder="john@example.com" type="email" required />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="address" className="text-sm font-medium">Property Address</label>
-                    <Input id="address" placeholder="123 Solar St SW, Calgary" required />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium">Message (Optional)</label>
-                    <Textarea id="message" placeholder="Tell us about your energy goals..." />
-                  </div>
+                      <div className="grid sm:grid-cols-2 gap-4">
+  <div className="space-y-2">
+    <label htmlFor="first-name" className="text-sm font-medium">First name</label>
+    <Input id="first-name" placeholder="John" required />
+  </div>
+  <div className="space-y-2">
+    <label htmlFor="last-name" className="text-sm font-medium">Last name</label>
+    <Input id="last-name" placeholder="Doe" required />
+  </div>
+</div>
+<div className="space-y-2">
+  <label htmlFor="email" className="text-sm font-medium">Email</label>
+  <Input id="email" placeholder="john@example.com" type="email" required />
+</div>
+<div className="space-y-2">
+  <label htmlFor="address" className="text-sm font-medium">Property Address</label>
+  <Input id="address" placeholder="123 Solar St SW, Calgary" required />
+</div>
+<div className="space-y-2">
+  <label htmlFor="message" className="text-sm font-medium">Message (Optional)</label>
+  <Textarea id="message" placeholder="Tell us about your energy goals..." />
+</div>
                   <Button type="submit" size="lg" className="w-full">Request Free Quote</Button>
                 </form>
               </div>
